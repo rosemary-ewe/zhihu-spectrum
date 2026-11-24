@@ -65,7 +65,7 @@ export default function Page() {
             </span>
           </div>
           <p className="mt-2 text-sm leading-6 text-zinc-500">
-            用一句话提出一个争议问题，回答会被拆成观点、聚成立场，最后摊开成一张可以点击的地图。
+            用一句话提出一个争议问题，回答会被拆成观点、聚成立场，最后摊开成一张可以点击的坐标。
           </p>
         </header>
 

@@ -1,6 +1,6 @@
 # 知乎观点光谱
 
-把一个争议问题下的知乎回答，压缩成一张可点击的立场地图：抽取结构化观点 → 聚类 → 气泡图展示，点气泡看该立场下的代表回答与原文链接。
+把一个争议问题下的知乎回答，压缩成一张可点击的立场坐标：抽取结构化观点 → 聚类 → 气泡图展示，点气泡看该立场下的代表回答与原文链接。
 
 - 前端：Next.js 14 App Router + TypeScript + Tailwind + ECharts
 - 后端：FastAPI + Pydantic v2 + SQLAlchemy(SQLite) + scikit-learn

@@ -3,7 +3,7 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: "知乎观点光谱",
-  description: "把一个争议问题下的回答，压成一张可点击的立场地图。",
+  description: "把一个争议问题下的回答，压成一张可点击的立场坐标。",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
