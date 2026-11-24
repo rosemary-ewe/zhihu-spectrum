@@ -17,8 +17,9 @@
 
 1. 用户审阅前端后，把 `frontend-preview/lib/api.ts` 的 mock 换成真实 `/api/v1` 调用（只改这一个文件）
 2. 用户提供 DeepSeek key → 填 `backend/.env` 的 `LLM_API_KEY` → 抽取从离线词表切到真实 LLM
-3. README 补部署章节（Vercel + Render，含 CORS 回填与持久盘要求）
-4. 前端 `?q=` 直链与「预览状态」控制条在接入真实后端后删除
+3. 前端 `?q=` 直链与「预览状态」控制条在接入真实后端后删除
+
+已完成：README（含 Vercel + Render 部署步骤、CORS 回填顺序、SQLite 持久盘要求）、`backend/.env.example`。
 
 ## 关键路径
 
