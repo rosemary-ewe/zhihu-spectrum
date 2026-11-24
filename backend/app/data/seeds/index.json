@@ -1,0 +1,29 @@
+{
+  "seeds": [
+    {
+      "id": "seed_01",
+      "question": "该不该裸辞？",
+      "file": "seed_01.json"
+    },
+    {
+      "id": "seed_02",
+      "question": "AI 会取代程序员吗？",
+      "file": "seed_02.json"
+    },
+    {
+      "id": "seed_03",
+      "question": "30 岁该不该读博？",
+      "file": "seed_03.json"
+    },
+    {
+      "id": "seed_04",
+      "question": "年轻人要不要躺平？",
+      "file": "seed_04.json"
+    },
+    {
+      "id": "seed_05",
+      "question": "北漂值得吗？",
+      "file": "seed_05.json"
+    }
+  ]
+}

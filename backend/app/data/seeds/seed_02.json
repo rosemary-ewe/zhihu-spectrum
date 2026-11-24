@@ -1,0 +1,150 @@
+{
+  "question": "AI 会取代程序员吗？",
+  "fetched_at": "2026-11-24T20:30:00+08:00",
+  "answers": [
+    {
+      "answer_id": "z1",
+      "author": "匿名用户",
+      "content": "现在 AI 已经能在一个下午写完一个后台模块，测试还比人稳。真正被替代的是那些只会照着文档拼接口的人，这部分岗位三年内会明显收缩。",
+      "upvotes": 4120,
+      "question_title": "AI 会取代程序员吗？",
+      "original_url": "https://www.zhihu.com/question/0/answer/1"
+    },
+    {
+      "answer_id": "z2",
+      "author": "老周",
+      "content": "我们公司产品经理直接用 AI 生成原型和部分脚本，留给开发的量肉眼可见地减少。不是说要裁人，是同样的人要干更多的活。",
+      "upvotes": 2870,
+      "question_title": "AI 会取代程序员吗？",
+      "original_url": "https://www.zhihu.com/question/0/answer/2"
+    },
+    {
+      "answer_id": "z3",
+      "author": "边缘人",
+      "content": "去年面试还在问八股，今年直接让你用 AI 现场改一个真实仓库。能写出方案的人少了，能给出判断的人变贵了。行业在变，个人能做的是把手里的事做扎实。",
+      "upvotes": 1330,
+      "question_title": "AI 会取代程序员吗？",
+      "original_url": "https://www.zhihu.com/question/0/answer/3"
+    },
+    {
+      "answer_id": "z4",
+      "author": "编译器恐惧者",
+      "content": "每一次工具升级都会有人喊程序员要没了，编译器、框架、云服务都是这样。结果是人从重复劳动里解放出来，去做更复杂的事。",
+      "upvotes": 5320,
+      "question_title": "AI 会取代程序员吗？",
+      "original_url": "https://www.zhihu.com/question/0/answer/4"
+    },
+    {
+      "answer_id": "z5",
+      "author": "匿名用户",
+      "content": "最贵的是理解需求、权衡方案、承担后果。AI 能生成代码，但没人愿意让它签字负责。责任在哪，岗位就在哪。历史不会重复，但押注在自己身上从来不会错。",
+      "upvotes": 2410,
+      "question_title": "AI 会取代程序员吗？",
+      "original_url": "https://www.zhihu.com/question/0/answer/5"
+    },
+    {
+      "answer_id": "z6",
+      "author": "张工",
+      "content": "大规模系统的难点在边界、在历史包袱、在线上事故的那十五分钟。这些不是模型读几千万行代码就能替你把锅背下来的。这件事现在下结论都太早，只能边走边看。",
+      "upvotes": 1580,
+      "question_title": "AI 会取代程序员吗？",
+      "original_url": "https://www.zhihu.com/question/0/answer/6"
+    },
+    {
+      "answer_id": "z7",
+      "author": "匿名用户",
+      "content": "企业的需求永远排不完，效率提高一倍，需求就会涨两倍。程序员不会消失，只会从写页面变成堆更多的系统。先把工具用熟，比在网上争论有用得多。",
+      "upvotes": 1960,
+      "question_title": "AI 会取代程序员吗？",
+      "original_url": "https://www.zhihu.com/question/0/answer/7"
+    },
+    {
+      "answer_id": "z8",
+      "author": "陈默",
+      "content": "人人都会写一点代码之后，真正稀缺的是能做架构判断、能把人组织起来的人。低端供给变多，不代表高端变少。行业在变，个人能做的是把手里的事做扎实。",
+      "upvotes": 870,
+      "question_title": "AI 会取代程序员吗？",
+      "original_url": "https://www.zhihu.com/question/0/answer/8"
+    },
+    {
+      "answer_id": "z9",
+      "author": "匿名用户",
+      "content": "我朋友的创业公司一共三个人，没有专职前端，全靠 AI 加一个懂业务的人。这种事在五年前是不可能的。比起会不会被取代，更该关心自己的能力在不在涨价。",
+      "upvotes": 3050,
+      "question_title": "AI 会取代程序员吗？",
+      "original_url": "https://www.zhihu.com/question/0/answer/9"
+    },
+    {
+      "answer_id": "z10",
+      "author": "小赵",
+      "content": "行业还在长，不代表你的岗位还在。AI 让一个人干三个人的活，那两个人去哪，这个问题一直没人正面回答。历史不会重复，但押注在自己身上从来不会错。",
+      "upvotes": 1180,
+      "question_title": "AI 会取代程序员吗？",
+      "original_url": "https://www.zhihu.com/question/0/answer/10"
+    },
+    {
+      "answer_id": "z11",
+      "author": "谨慎乐观",
+      "content": "做基建的和做业务的感受完全不同，做五年和做十五年的判断也完全不同。现在下结论太早，但把 AI 用熟肯定不亏。这件事现在下结论都太早，只能边走边看。",
+      "upvotes": 620,
+      "question_title": "AI 会取代程序员吗？",
+      "original_url": "https://www.zhihu.com/question/0/answer/11"
+    },
+    {
+      "answer_id": "z12",
+      "author": "匿名用户",
+      "content": "目前看到的多是岗位结构变化，还没有看到大规模的净减少。等两三年后的招聘数据出来，再谈取代不迟。先把工具用熟，比在网上争论有用得多。",
+      "upvotes": 380,
+      "question_title": "AI 会取代程序员吗？",
+      "original_url": "https://www.zhihu.com/question/0/answer/12"
+    },
+    {
+      "answer_id": "z13",
+      "author": "匿名用户",
+      "content": "我们团队今年的 HC 砍了一半，但要求没降。活还是那么多，人少了，只能靠工具补。被取代的不是岗位，是那些不肯用工具的人的时间。",
+      "upvotes": 3900,
+      "question_title": "AI 会取代程序员吗？",
+      "original_url": "https://www.zhihu.com/question/0/answer/13"
+    },
+    {
+      "answer_id": "z14",
+      "author": "算法老兵",
+      "content": "模型能写对九成代码，剩下一成在线上出问题的时候，需要有人知道为什么。这一成决定了你值多少钱。比起会不会被取代，更该关心自己的能力在不在涨价。",
+      "upvotes": 2200,
+      "question_title": "AI 会取代程序员吗？",
+      "original_url": "https://www.zhihu.com/question/0/answer/14"
+    },
+    {
+      "answer_id": "z15",
+      "author": "匿名用户",
+      "content": "我们公司已经开始用 AI 做代码审查，误报率比新人低。新人成长路径被切断了，这才是最狠的地方。历史不会重复，但押注在自己身上从来不会错。",
+      "upvotes": 1650,
+      "question_title": "AI 会取代程序员吗？",
+      "original_url": "https://www.zhihu.com/question/0/answer/15"
+    },
+    {
+      "answer_id": "z16",
+      "author": "转型中",
+      "content": "今年考了三个证，同时把 AI 工具链摸熟了。我的判断是：不取代，但门槛会重新洗牌，取决于你站在哪一侧，早动手的人占便宜。",
+      "upvotes": 980,
+      "question_title": "AI 会取代程序员吗？",
+      "original_url": "https://www.zhihu.com/question/0/answer/16"
+    },
+    {
+      "answer_id": "z17",
+      "author": "匿名用户",
+      "content": "外包价格今年降了两成，因为甲方自己也用 AI。价格最能说明问题，比任何预测都准。先把工具用熟，比在网上争论有用得多。",
+      "upvotes": 2700,
+      "question_title": "AI 会取代程序员吗？",
+      "original_url": "https://www.zhihu.com/question/0/answer/17"
+    },
+    {
+      "answer_id": "z18",
+      "author": "冷静",
+      "content": "十年前的移动互联网也说要取代程序员，结果是程序员变多了。这次不确定，但概率没有大家喊的那么高，看情况吧。行业在变，个人能做的是把手里的事做扎实。",
+      "upvotes": 760,
+      "question_title": "AI 会取代程序员吗？",
+      "original_url": "https://www.zhihu.com/question/0/answer/18"
+    }
+  ]
+}

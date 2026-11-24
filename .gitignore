@@ -1,0 +1,15 @@
+.venv/
+.pip-cache/
+__pycache__/
+*.pyc
+*.db
+app.db
+.env
+.env.*
+!.env.example
+node_modules/
+.next/
+.npm-cache/
+.shots/
+next-env.d.ts
+*.log
