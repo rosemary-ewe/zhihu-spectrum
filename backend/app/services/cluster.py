@@ -25,7 +25,10 @@ def _choose_k(matrix) -> Optional[int]:
     n_samples = len(matrix)
     if n_samples < 4:
         return None
-    upper = min(K_MAX, n_samples - 1)
+    # 小语料别切太细，否则大半簇都只有一两条，图上全是「缺口」空心泡
+    upper = min(K_MAX, max(K_MIN, n_samples // 4))
+    if upper < K_MIN:
+        return None
     best_k, best_score = None, -2.0
     for k in range(K_MIN, upper + 1):
         try:

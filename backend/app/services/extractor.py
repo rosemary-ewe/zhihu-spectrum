@@ -60,7 +60,8 @@ def _clamp_payload(payload: dict) -> dict:
 
 
 async def _extract_one(client, sem: asyncio.Semaphore, question: str, answer: RawAnswer):
-    prompt = PROMPT.format(question_title=question, content=answer.content)
+    # 用 replace 而不是 format：Prompt 里本身含有 JSON 花括号
+    prompt = PROMPT.replace("{question_title}", question).replace("{content}", answer.content)
     async with sem:
         for attempt in range(2):
             try:
@@ -121,7 +122,7 @@ async def generate_labels(groups: list[dict]) -> dict[int, str]:
     try:
         client = _client()
         response = await asyncio.wait_for(
-            _chat_json(client, LABEL_PROMPT.format(payload=payload)), timeout=20
+            _chat_json(client, LABEL_PROMPT.replace("{payload}", payload)), timeout=20
         )
     except Exception as exc:
         logger.warning("标签生成失败，回退为 stance·序号: %s", exc)
