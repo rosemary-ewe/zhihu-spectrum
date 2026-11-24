@@ -1,13 +1,15 @@
 "use client";
 
 import { COPY, errorText } from "@/lib/copy";
+import { SEEDS } from "@/lib/mock";
 
 interface ErrorStateProps {
   errorCode: string | null;
   onRetry: () => void;
+  onPickSeed?: (question: string) => void;
 }
 
-export default function ErrorState({ errorCode, onRetry }: ErrorStateProps) {
+export default function ErrorState({ errorCode, onRetry, onPickSeed }: ErrorStateProps) {
   return (
     <div className="mt-6 rounded-2xl border border-rose-200 bg-rose-50/60 px-6 py-9 text-center">
       <div className="mx-auto flex h-11 w-11 items-center justify-center rounded-full bg-rose-100 text-rose-500">
@@ -27,6 +29,24 @@ export default function ErrorState({ errorCode, onRetry }: ErrorStateProps) {
       >
         {COPY.error.action.retry}
       </button>
+
+      {onPickSeed ? (
+        <div className="mt-5 border-t border-rose-200/70 pt-4">
+          <p className="text-[11px] text-zinc-500">{COPY.empty.body}</p>
+          <div className="mt-2 flex flex-wrap justify-center gap-2">
+            {SEEDS.map((seed) => (
+              <button
+                key={seed.id}
+                type="button"
+                onClick={() => onPickSeed(seed.question)}
+                className="rounded-full border border-zinc-200 bg-white px-3 py-1 text-xs text-zinc-600 transition hover:border-zinc-400 hover:text-zinc-900"
+              >
+                {seed.question}
+              </button>
+            ))}
+          </div>
+        </div>
+      ) : null}
     </div>
   );
 }

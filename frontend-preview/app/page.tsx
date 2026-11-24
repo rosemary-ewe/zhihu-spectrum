@@ -114,7 +114,7 @@ export default function Page() {
         ) : null}
 
         {state === "failed" && errorCode !== "TOO_FEW_ANSWERS" ? (
-          <ErrorState errorCode={errorCode} onRetry={retry} />
+          <ErrorState errorCode={errorCode} onRetry={retry} onPickSeed={run} />
         ) : null}
 
         {state === "done" && result ? (

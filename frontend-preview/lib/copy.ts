@@ -25,6 +25,7 @@ export const COPY = {
     JOB_TIMEOUT: "分析超时了，试试示例问题",
     TOO_FEW_ANSWERS: "该问题下有效回答较少，换个问题试试",
     RATE_LIMITED: "请求太频繁了，休息一下再试试",
+    SOURCE_ALL_FAILED: "这个问题暂时拿不到回答，演示版请先从示例问题开始",
     action: { retry: "重试" },
   },
   drawer: {
@@ -46,6 +47,7 @@ const ERROR_MAP: Record<string, string> = {
   JOB_TIMEOUT: COPY.error.JOB_TIMEOUT,
   TOO_FEW_ANSWERS: COPY.error.TOO_FEW_ANSWERS,
   RATE_LIMITED: COPY.error.RATE_LIMITED,
+  SOURCE_ALL_FAILED: COPY.error.SOURCE_ALL_FAILED,
 };
 
 /** error_code 未映射时一律 error.generic。 */

@@ -35,3 +35,7 @@ PyPI 直连在本机返回 `from versions: none`（网络不稳定），改用 `
 ## 9. DeepSeek 作为 LLM 供应商
 
 规格预设 glm/doubao/qwen。按用户要求加 `deepseek`（`https://api.deepseek.com/v1`，`deepseek-chat`）。`LLM_API_KEY` 为空时仍走离线路径。
+
+## 10. 新增 SOURCE_ALL_FAILED 的界面文案
+
+§8.5 的错误文案表只有 4 个错误码，未映射一律走 generic。但「这个问题拿不到回答」是最常见的失败，用「分析失败，请重试」会让用户以为程序坏了、并反复重试同一条死路。新增一句「这个问题暂时拿不到回答，演示版请先从示例问题开始」，并在错误态直接给出示例问题按钮。
