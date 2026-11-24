@@ -26,6 +26,7 @@ class Settings(BaseSettings):
     embed_base_url: str = ""
     embed_model: str = "embedding-3"
     zhihu_token: str = ""
+    zhihu_api_base: str = "https://developer.zhihu.com"
     cors_origins: str = "http://localhost:3000"
     db_url: str = "sqlite:///./app.db"
     cache_ttl_hours: int = 24
