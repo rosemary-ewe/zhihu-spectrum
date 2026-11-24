@@ -15,9 +15,11 @@ from app.services.pipeline import run_pipeline
 from app.services.sources import result_cache_key
 from app.services.sources import seed_cache
 
+from app.config import settings
+
 router = APIRouter(prefix="/api/v1")
 
-RATE_LIMIT = 10
+RATE_LIMIT = settings.rate_limit_per_hour
 RATE_WINDOW_SECONDS = 3600
 _rate_lock = threading.Lock()
 _rate_hits: dict[str, list[float]] = {}

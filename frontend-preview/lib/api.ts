@@ -1,8 +1,13 @@
-// 预览版传输层 —— 全部为本地模拟，不发起任何网络请求。
-// 接真实后端时，只需把 analyze() 换成 §5 的 fetch 调用，hook 与组件零改动。
+// 传输层：设置了 NEXT_PUBLIC_API_BASE 时打真实后端，否则走内置 mock。
+// 预览页的行为在未配置环境变量时完全不变。
 
 import type { AnalyzeResult, JobProgress } from "@/lib/types";
 import { SEEDS, resultFor } from "@/lib/mock";
+import { analyzeLive, liveEnabled } from "@/lib/api-live";
+import { PreviewError } from "@/lib/errors";
+
+export { PreviewError } from "@/lib/errors";
+export { liveEnabled } from "@/lib/api-live";
 
 export type PreviewScenario = "normal" | "empty" | "rate_limited" | "error" | "slow";
 
@@ -11,16 +16,6 @@ let pendingScenario: PreviewScenario = "normal";
 
 export function setPreviewScenario(scenario: PreviewScenario) {
   pendingScenario = scenario;
-}
-
-export class PreviewError extends Error {
-  errorCode: string;
-
-  constructor(errorCode: string) {
-    super(errorCode);
-    this.name = "PreviewError";
-    this.errorCode = errorCode;
-  }
 }
 
 const sleep = (ms: number) =>
@@ -38,6 +33,8 @@ export async function analyze(
   question: string,
   onProgress: (progress: JobProgress) => void,
 ): Promise<AnalyzeResult> {
+  if (liveEnabled) return analyzeLive(question, onProgress);
+
   const scenario = pendingScenario;
   pendingScenario = "normal";
   const t0 = Date.now();

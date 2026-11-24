@@ -30,6 +30,8 @@ class Settings(BaseSettings):
     db_url: str = "sqlite:///./app.db"
     cache_ttl_hours: int = 24
     job_timeout_s: int = 90
+    # 公网演示时评委容易连续点，默认放宽；需要严格限流时用环境变量压回 10
+    rate_limit_per_hour: int = 30
 
     @property
     def resolved_base_url(self) -> str:

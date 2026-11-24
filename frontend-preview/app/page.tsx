@@ -10,7 +10,7 @@ import ErrorState from "@/components/ErrorState";
 import { useAnalyze } from "@/hooks/useAnalyze";
 import { COPY } from "@/lib/copy";
 import { SEEDS, STANCE_COLOR } from "@/lib/mock";
-import { setPreviewScenario, type PreviewScenario } from "@/lib/api";
+import { liveEnabled, setPreviewScenario, type PreviewScenario } from "@/lib/api";
 
 const SCENARIOS: { key: PreviewScenario; label: string }[] = [
   { key: "empty", label: "回答太少" },
@@ -79,6 +79,7 @@ export default function Page() {
           />
         </section>
 
+        {liveEnabled ? null : (
         <section className="mt-4 rounded-xl border border-dashed border-zinc-300 bg-white/70 px-3 py-2.5">
           <div className="flex flex-wrap items-center gap-x-2 gap-y-1.5">
             <span className="text-[11px] font-medium tracking-wide text-zinc-400">
@@ -104,6 +105,7 @@ export default function Page() {
             </button>
           </div>
         </section>
+        )}
 
         {busy ? <StageProgress state={state} progress={progress} notice={notice} /> : null}
 
@@ -129,7 +131,9 @@ export default function Page() {
         <footer className="mt-12 border-t border-zinc-200 pt-5 text-center">
           <p className="text-xs text-zinc-400">{COPY.footer.disclaimer}</p>
           <p className="mt-1 text-[11px] text-zinc-300">
-            当前为纯前端预览：数据内置于 lib/mock.ts，不发任何网络请求，无需后端。
+            {liveEnabled
+              ? "已连接后端 API，回答与观点来自真实分析结果。"
+              : "当前为纯前端预览：数据内置于 lib/mock.ts，不发任何网络请求，无需后端。"}
           </p>
         </footer>
       </div>
