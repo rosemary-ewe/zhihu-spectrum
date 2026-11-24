@@ -5,15 +5,33 @@ import re
 from app.models.schemas import ExtractedView
 
 OPPOSE_WORDS = [
-    "不该", "不要", "不建议", "反对", "不值得", "谨慎", "没必要", "别", "风险",
-    "后悔", "劝退", "坑", "别急着", "不划算", "代价",
+    "不该", "不要", "不建议", "反对", "不值得", "谨慎", "没必要", "风险",
+    "后悔", "劝退", "不划算", "代价", "忽悠", "劝你别", "别急着", "别把", "别拿", "别被",
 ]
 SUPPORT_WORDS = [
-    "应该", "值得", "建议", "支持", "大胆", "该走", "敢", "及时止损", "果断",
-    "划算", "建议先", "早点", "赞成",
+    "应该", "值得", "建议", "支持", "大胆", "该走", "及时止损", "果断",
+    "划算", "赞成", "不同意", "有必要",
 ]
-CONDITION_WORDS = ["看情况", "分情况", "取决于", "视情况", "如果", "要看", "分人"]
+CONDITION_WORDS = ["看情况", "分情况", "取决于", "视情况", "如果", "要看", "分人", "因人而异", "不一定"]
 INTENSE_WORDS = ["疯", "滚", "烂", "绝不", "崩溃"]
+
+_MAX_CUE_LEN = max(len(word) for word in OPPOSE_WORDS + SUPPORT_WORDS + CONDITION_WORDS)
+
+
+def _count_cues(text: str, words: list[str]) -> int:
+    """最长匹配计数：避免「不值得」被「值得」二次命中，「别人」被「别」误判。"""
+    ordered = sorted(words, key=len, reverse=True)
+    pattern = "|".join(re.escape(word) for word in ordered)
+    return len(re.findall(pattern, text))
+
+
+def stance_scores(text: str) -> tuple[int, int, int]:
+    """返回 (支持分, 反对分, 情境分)。"""
+    return (
+        _count_cues(text, SUPPORT_WORDS),
+        _count_cues(text, OPPOSE_WORDS),
+        _count_cues(text, CONDITION_WORDS),
+    )
 
 DATA_WORDS = ["调查", "统计", "数据", "%", "％"]
 AUTHORITY_WORDS = ["专家", "研究", "论文"]
@@ -32,10 +50,7 @@ def _sentences(content: str) -> list[str]:
 
 
 def _stance(content: str) -> str:
-    condition = _count_words(content, CONDITION_WORDS)
-    oppose = _count_words(content, OPPOSE_WORDS)
-    support = _count_words(content, SUPPORT_WORDS)
-
+    support, oppose, condition = stance_scores(content)
     if condition > oppose and condition > support:
         return "视情况而定"
     if oppose > support:

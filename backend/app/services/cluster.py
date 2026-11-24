@@ -132,7 +132,27 @@ def _finalize(
     return clusters
 
 
-def _group_labels(groups, labels) -> list[Cluster]:
+def _semantic_split(pairs, matrix, fallback):
+    """立场退化到只有一组时，用语义聚类保证至少两簇。"""
+    from sklearn.cluster import KMeans
+
+    k = min(3, max(2, len(pairs) // 4))
+    try:
+        assignments = KMeans(n_clusters=k, n_init=10, random_state=42).fit_predict(matrix)
+    except Exception as exc:
+        logger.warning("语义二次切分失败: %s", exc)
+        return fallback
+
+    split: dict[int, list[tuple[RawAnswer, ExtractedView]]] = {}
+    for pair, tag in zip(pairs, assignments):
+        split.setdefault(int(tag), []).append(pair)
+    return list(split.values()) if len(split) >= 2 else fallback
+
+
+def _label_groups(pairs, matrix, labels) -> list[Cluster]:
+    groups = _fallback_by_stance(pairs)
+    if len(groups) < 2 and matrix is not None and len(matrix) >= 4:
+        groups = _semantic_split(pairs, matrix, groups)
     return _finalize(groups, labels or {})
 
 
@@ -154,14 +174,14 @@ def cluster_answers(
         matrix = offline.embed_offline(texts)
     except Exception as exc:
         logger.warning("嵌入失败，回退按立场分组: %s", exc)
-        return _group_labels(_fallback_by_stance(pairs), labels)
+        return _label_groups(pairs, None, labels)
 
     if len(matrix) < 4:
-        return _group_labels(_fallback_by_stance(pairs), labels)
+        return _label_groups(pairs, matrix, labels)
 
     k = _choose_k(matrix)
     if k is None:
-        return _group_labels(_fallback_by_stance(pairs), labels)
+        return _label_groups(pairs, matrix, labels)
 
     from sklearn.cluster import KMeans
 
@@ -169,11 +189,11 @@ def cluster_answers(
         assignments = KMeans(n_clusters=k, n_init=10, random_state=42).fit_predict(matrix)
     except Exception as exc:
         logger.warning("聚类失败，回退按立场分组: %s", exc)
-        return _group_labels(_fallback_by_stance(pairs), labels)
+        return _label_groups(pairs, matrix, labels)
 
     buckets: dict[int, list[tuple[RawAnswer, ExtractedView]]] = {}
-    for (answer, view), label in zip(pairs, assignments):
-        buckets.setdefault(int(label), []).append((answer, view))
+    for (answer, view), tag in zip(pairs, assignments):
+        buckets.setdefault(int(tag), []).append((answer, view))
 
     groups: list[list[tuple[RawAnswer, ExtractedView]]] = []
     others: list[tuple[RawAnswer, ExtractedView]] = []
@@ -182,17 +202,17 @@ def cluster_answers(
             others.extend(members)
         else:
             groups.append(members)
+
     if others:
-        if groups:
-            groups.append(others)
-        else:
-            groups = _fallback_by_stance(pairs)
+        if not groups:
+            return _label_groups(pairs, matrix, labels)
+        groups.append(others)
 
     if len(groups) < 2:
-        return _group_labels(_fallback_by_stance(pairs), labels)
+        return _label_groups(pairs, matrix, labels)
 
     biggest = max(len(group) for group in groups)
     if biggest / len(pairs) > DOMINANT_RATIO:
-        return _group_labels(_fallback_by_stance(pairs), labels)
+        return _label_groups(pairs, matrix, labels)
 
-    return _group_labels(groups, labels)
+    return _finalize(groups, labels or {})
