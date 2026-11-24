@@ -54,8 +54,8 @@ export default function Page() {
 
   return (
     <div className="min-h-screen">
-      <div className="mx-auto w-full max-w-3xl px-4 py-10 sm:py-14">
-        <header>
+      <div className="w-full px-4 py-10 sm:px-8 sm:py-12 lg:px-12">
+        <header className="max-w-3xl">
           <div className="flex items-center gap-2">
             <h1 className="text-[26px] font-bold tracking-tight text-zinc-900 sm:text-3xl">
               知乎观点光谱

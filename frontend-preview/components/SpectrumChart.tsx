@@ -177,6 +177,8 @@ export default function SpectrumChart({
         {
           type: "scatter",
           data: data as unknown as (number | string)[],
+          // 气泡靠近时标签纵向避让，避免叠字
+          labelLayout: { moveOverlap: "shiftY" },
           emphasis: {
             itemStyle: { shadowBlur: 18, shadowColor: "rgba(24,24,27,0.25)" },
           },
@@ -240,7 +242,7 @@ export default function SpectrumChart({
         >
           <ReactECharts
             option={option}
-            style={{ height: 460, width: "100%" }}
+            style={{ height: "clamp(420px, 52vh, 680px)", width: "100%" }}
             notMerge
             lazyUpdate
             onChartReady={(instance: unknown) => {
