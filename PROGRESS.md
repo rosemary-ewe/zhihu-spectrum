@@ -21,6 +21,14 @@
 
 已完成：README（含 Vercel + Render 部署步骤、CORS 回填顺序、SQLite 持久盘要求）、`backend/.env.example`。
 
+## 已验证的行为
+
+- 冷启动：5 个种子问题 `/analyze` → done，`from_cache=false`，二次 `/analyze/sync` → `true`
+- 热缓存重跑 smoke 仍 PASS（限流只计 `POST /analyze`，重跑不撞 429）
+- 未知问题（不在种子里）→ 任务 `failed` + `SOURCE_ALL_FAILED`，不泄露堆栈
+- 短问题 → 422；未知 job → 404 `JOB_NOT_FOUND`
+- 第 11 次 `POST /analyze` → 429 `RATE_LIMITED`，同一时刻 `/analyze/sync` 仍返回 200
+
 ## 关键路径
 
 - 前端：`zhihu-spectrum/frontend-preview`
