@@ -4,7 +4,7 @@
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-FRONT="$ROOT/frontend-preview"
+FRONT="$ROOT/frontend"
 STATIC="$ROOT/backend/app/static"
 
 cd "$FRONT"

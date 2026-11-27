@@ -1,4 +1,4 @@
-# 知乎观点光谱 · 前端预览（frontend-preview）
+# 知乎观点光谱 · 前端（frontend）
 
 这是**纯前端预览版**：只有界面，没有后端、没有网络请求。目的是先把最终目标的观感、交互和状态流转
 做出来，确认方向后再进入正式构建。
@@ -10,7 +10,7 @@
 ## 本地运行
 
 ```bash
-cd zhihu-spectrum/frontend-preview
+cd zhihu-spectrum/frontend
 npm install --cache .\.npm-cache      # Windows 下把缓存放在工作区内，避免权限问题
 npm run dev                           # http://localhost:3000
 npm run build                         # 零 TS 错误即通过
@@ -27,7 +27,7 @@ npm run build                         # 零 TS 错误即通过
 ## 目录
 
 ```
-frontend-preview/
+frontend/
 ├── app/
 │   ├── layout.tsx            # lang="zh-CN"，title 知乎观点光谱
 │   ├── page.tsx              # 单列 max-w-3xl 居中布局 + 预览控制条

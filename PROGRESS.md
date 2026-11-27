@@ -4,7 +4,7 @@
 
 ## 已完成
 
-- `frontend-preview/`：纯前端预览，生产服务跑在 http://localhost:3000
+- `frontend/`：纯前端预览，生产服务跑在 http://localhost:3000
   - 组件、文案、状态机齐备；点击气泡开抽屉、导出 PNG、五种预览状态均验证过
   - `npm run build` 通过
 - `backend/`：FastAPI 五个端点 + 离线全链路，`scripts/smoke_test.py` 输出 SMOKE PASS
@@ -15,7 +15,7 @@
 
 ## 待办
 
-1. 用户审阅前端后，把 `frontend-preview/lib/api.ts` 的 mock 换成真实 `/api/v1` 调用（只改这一个文件）
+1. 用户审阅前端后，把 `frontend/lib/api.ts` 的 mock 换成真实 `/api/v1` 调用（只改这一个文件）
 2. 用户提供 DeepSeek key → 填 `backend/.env` 的 `LLM_API_KEY` → 抽取从离线词表切到真实 LLM
 3. 前端 `?q=` 直链与「预览状态」控制条在接入真实后端后删除
 
@@ -31,6 +31,6 @@
 
 ## 关键路径
 
-- 前端：`zhihu-spectrum/frontend-preview`
+- 前端：`zhihu-spectrum/frontend`
 - 后端：`zhihu-spectrum/backend`
 - 构建规格：`技术路线说明书.txt`（仓库外，工作区根目录）

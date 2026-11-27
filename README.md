@@ -10,7 +10,7 @@
 ## 目录
 
 ```
-frontend-preview/   前端（预览版，当前数据来自内置 mock）
+frontend/   前端（Next.js，可对接真实后端）
 backend/            FastAPI 服务 + 种子数据 + 验收脚本
 PROGRESS.md         开发进度（中断后从这里续跑）
 DECISIONS.md        与规格不同的实现选择及原因
@@ -31,7 +31,7 @@ cd backend
 前端：
 
 ```bash
-cd zhihu-spectrum/frontend-preview
+cd zhihu-spectrum/frontend
 npm install --cache .npm-cache
 npm run dev          # http://localhost:3000
 ```
@@ -57,16 +57,17 @@ cd zhihu-spectrum/backend
 
 默认走 DeepSeek：`LLM_BASE_URL=https://api.deepseek.com/v1`、`LLM_MODEL=deepseek-chat`。
 
-## 把前端从 mock 切到真实后端
+## 前端接真实后端
 
-只改 `frontend-preview/lib/api.ts` 一个文件：把 `analyze()` 换成
+设一个环境变量就行，代码里已经写好了切换逻辑：
 
 ```
-POST {NEXT_PUBLIC_API_BASE}/analyze          → { job_id }
-GET  {NEXT_PUBLIC_API_BASE}/analyze/{job_id} → 每 1500ms 轮询，done/failed 停止
+NEXT_PUBLIC_API_BASE=https://<后端域名>/api/v1
 ```
 
-`hooks/useAnalyze.ts` 与所有组件不用动。同时删掉 `app/page.tsx` 里的「预览状态」控制条和 `?q=` 直链。
+设了它，`frontend/lib/api.ts` 就走真实接口（POST `/analyze` 拿 job_id，每 1500ms 轮询）；不设则用 `lib/mock.ts` 的内置数据，用于纯前端演示。这个变量在构建时注入，改完要重新构建或重新部署。
+
+接真实后端后，「预览状态」控制条会自动隐藏（那些模拟场景对真实接口没意义）。
 
 ## 部署
 
@@ -93,7 +94,7 @@ uvicorn app.main:app --host 0.0.0.0 --port $PORT --workers 1
 
 ### 前端（Vercel）
 
-- Root Directory 选 `frontend-preview`
+- Root Directory 选 `frontend`
 - Framework 自动识别为 Next.js，构建命令 `npm run build`
 - 环境变量 `NEXT_PUBLIC_API_BASE=https://<你的后端域名>/api/v1`
 
