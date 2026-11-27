@@ -9,7 +9,9 @@ app.db
 !.env.example
 node_modules/
 .next/
+out/
 .npm-cache/
 .shots/
 next-env.d.ts
+backend/app/static/
 *.log

@@ -1,0 +1,12 @@
+[Unit]
+Description=zhihu-spectrum
+After=network.target
+
+[Service]
+WorkingDirectory=/opt/spectrum/backend
+EnvironmentFile=/opt/spectrum/backend/.env
+ExecStart=/opt/spectrum/.venv/bin/uvicorn app.main:app --host 127.0.0.1 --port 8000 --workers 1
+Restart=always
+
+[Install]
+WantedBy=multi-user.target
